@@ -1,31 +1,31 @@
 // controllers/adminController.js
-const asyncHandler = require('express-async-handler');
-const User = require('../models/user.model');
-const StudentProfile = require('../models/student.model');
-const CompanyProfile = require('../models/company.model');
-const Internship = require('../models/internship.model');
-const Application = require('../models/application.model');
+import asyncHandler from 'express-async-handler';
+import User from '../models/user.model.js';
+import StudentProfile from '../models/student.model.js';
+import CompanyProfile from '../models/company.model.js';
+import Internship from '../models/internship.model.js';
+import Application from '../models/application.model.js';
 
 // GET /api/admin/students
-const getAllStudents = asyncHandler(async (req, res) => {
+export const getAllStudents = asyncHandler(async (req, res) => {
   const users = await User.find({ role: 'student' }).select('-password');
   res.json(users);
 });
 
 // GET /api/admin/companies
-const getAllCompanies = asyncHandler(async (req, res) => {
+export const getAllCompanies = asyncHandler(async (req, res) => {
   const users = await User.find({ role: 'company' }).select('-password');
   res.json(users);
 });
 
 // GET /api/admin/internships
-const getAllInternshipsAdmin = asyncHandler(async (req, res) => {
+export const getAllInternshipsAdmin = asyncHandler(async (req, res) => {
   const internships = await Internship.find().populate('company');
   res.json(internships);
 });
 
 // GET /api/admin/applications
-const getAllApplications = asyncHandler(async (req, res) => {
+export const getAllApplications = asyncHandler(async (req, res) => {
   const applications = await Application.find()
     .populate('internship')
     .populate('student');
@@ -33,7 +33,7 @@ const getAllApplications = asyncHandler(async (req, res) => {
 });
 
 // GET /api/admin/reports (simple summary)
-const getReports = asyncHandler(async (req, res) => {
+export const getReports = asyncHandler(async (req, res) => {
   const studentCount = await User.countDocuments({ role: 'student' });
   const companyCount = await User.countDocuments({ role: 'company' });
   const internshipCount = await Internship.countDocuments();
@@ -48,7 +48,7 @@ const getReports = asyncHandler(async (req, res) => {
 });
 
 // GET /api/admin/export-applications (basic JSON export)
-const exportApplications = asyncHandler(async (req, res) => {
+export const exportApplications = asyncHandler(async (req, res) => {
   const applications = await Application.find()
     .populate('internship')
     .populate('student');
@@ -59,12 +59,3 @@ const exportApplications = asyncHandler(async (req, res) => {
     applications,
   });
 });
-
-module.exports = {
-  getAllStudents,
-  getAllCompanies,
-  getAllInternshipsAdmin,
-  getAllApplications,
-  getReports,
-  exportApplications,
-};

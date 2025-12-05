@@ -1,12 +1,12 @@
 // routes/authRoutes.js
-const express = require('express');
-const {
+import express from 'express';
+import {
   registerStudent,
   registerCompany,
   loginUser,
   forgotPassword,
   resetPassword,
-} = require('../controller/authController');
+} from '../controller/authController.js';
 
 const router = express.Router();
 
@@ -16,4 +16,4 @@ router.post('/login', loginUser);
 router.post('/forgot-password', forgotPassword);
 router.post('/reset-password', resetPassword);
 
-module.exports = router;
+export default router;

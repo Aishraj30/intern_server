@@ -1,12 +1,12 @@
 // routes/internshipRoutes.js
-const express = require('express');
-const {
+import express from 'express';
+import {
   getAllInternships,
   createInternship,
   updateInternship,
   deleteInternship,
-} = require('../controller/intershipController');
-const { protect, authorizeRoles } = require('../middleware/authMiddleware');
+} from '../controller/intershipController.js';
+import { protect, authorizeRoles } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
@@ -18,4 +18,4 @@ router.post('/', protect, authorizeRoles('company'), createInternship);
 router.put('/:id', protect, authorizeRoles('company', 'admin'), updateInternship);
 router.delete('/:id', protect, authorizeRoles('company', 'admin'), deleteInternship);
 
-module.exports = router;
+export default router;

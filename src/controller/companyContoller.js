@@ -1,11 +1,11 @@
 // controllers/companyController.js
-const asyncHandler = require('express-async-handler');
-const CompanyProfile = require('../models/company.model');
-const Internship = require('../models/internship.model');
-const Application = require('../models/application.model');
+import asyncHandler from 'express-async-handler';
+import CompanyProfile from '../models/company.model.js';
+import Internship from '../models/internship.model.js';
+import Application from '../models/application.model.js';
 
 // GET /api/company/profile
-const getCompanyProfile = asyncHandler(async (req, res) => {
+export const getCompanyProfile = asyncHandler(async (req, res) => {
   const profile = await CompanyProfile.findOne({ user: req.user._id });
   if (!profile) {
     res.status(404);
@@ -14,8 +14,37 @@ const getCompanyProfile = asyncHandler(async (req, res) => {
   res.json(profile);
 });
 
+export const sendMessageToApplicant = asyncHandler(async (req, res) => {
+  const { applicationId } = req.params;
+  const { message } = req.body;
+
+  const app = await Application.findById(applicationId);
+
+  if (!app) return res.status(404).json({ message: "Application not found" });
+
+  app.messages.push({
+    sender: "company",
+    text: message
+  });
+
+  await app.save();
+
+  res.json({ success: true, messages: app.messages });
+});
+
+
+export const getInternshipApplicants = asyncHandler(async (req, res) => {
+  const internshipId = req.params.id;
+
+  const applications = await Application.find({ internship: internshipId })
+    .populate("student", "name email")
+    .populate("internship", "title");
+
+  res.json(applications);
+});
+
 // PUT /api/company/profile
-const updateCompanyProfile = asyncHandler(async (req, res) => {
+export const updateCompanyProfile = asyncHandler(async (req, res) => {
   const profile = await CompanyProfile.findOneAndUpdate(
     { user: req.user._id },
     { $set: req.body },
@@ -25,7 +54,7 @@ const updateCompanyProfile = asyncHandler(async (req, res) => {
 });
 
 // GET /api/company/internships
-const getCompanyInternships = asyncHandler(async (req, res) => {
+export const getCompanyInternships = asyncHandler(async (req, res) => {
   const companyProfile = await CompanyProfile.findOne({ user: req.user._id });
   if (!companyProfile) {
     res.status(404);
@@ -37,7 +66,7 @@ const getCompanyInternships = asyncHandler(async (req, res) => {
 });
 
 // GET /api/company/internships/:id/applications
-const getInternshipApplications = asyncHandler(async (req, res) => {
+export const getInternshipApplications = asyncHandler(async (req, res) => {
   const internshipId = req.params.id;
 
   const applications = await Application.find({ internship: internshipId })
@@ -46,7 +75,7 @@ const getInternshipApplications = asyncHandler(async (req, res) => {
 });
 
 // PATCH /api/company/applications/:id/status
-const updateApplicationStatus = asyncHandler(async (req, res) => {
+export const updateApplicationStatus = asyncHandler(async (req, res) => {
   const { status } = req.body; // accepted or rejected
 
   const application = await Application.findById(req.params.id);
@@ -61,11 +90,3 @@ const updateApplicationStatus = asyncHandler(async (req, res) => {
 
   res.json({ message: 'Application status updated', application });
 });
-
-module.exports = {
-  getCompanyProfile,
-  updateCompanyProfile,
-  getCompanyInternships,
-  getInternshipApplications,
-  updateApplicationStatus,
-};

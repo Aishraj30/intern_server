@@ -1,8 +1,8 @@
 // middleware/authMiddleware.js
-const jwt = require('jsonwebtoken');
-const User = require('../models/user.model');
+import jwt from 'jsonwebtoken';
+import User from '../models/user.model.js';
 
-const protect = async (req, res, next) => {
+export const protect = async (req, res, next) => {
   let token;
 
   if (
@@ -30,7 +30,7 @@ const protect = async (req, res, next) => {
   }
 };
 
-const authorizeRoles = (...roles) => {
+export const authorizeRoles = (...roles) => {
   return (req, res, next) => {
     if (!req.user || !roles.includes(req.user.role)) {
       return res
@@ -40,5 +40,3 @@ const authorizeRoles = (...roles) => {
     next();
   };
 };
-
-module.exports = { protect, authorizeRoles };

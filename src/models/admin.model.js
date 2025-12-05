@@ -1,9 +1,9 @@
-const { executeQuery } = require('../config/db');
+import { executeQuery } from '../config/db.js';
 
 /**
  * Retrieves all student user and profile data.
  */
-async function getAllStudents() {
+export async function getAllStudents() {
     const sql = `
         SELECT 
             u.user_id, u.email, u.is_active,
@@ -19,7 +19,7 @@ async function getAllStudents() {
 /**
  * Retrieves all company user and profile data.
  */
-async function getAllCompanies() {
+export async function getAllCompanies() {
     const sql = `
         SELECT 
             u.user_id, u.email, u.is_active,
@@ -35,7 +35,7 @@ async function getAllCompanies() {
 /**
  * Retrieves a detailed view of a single applicant, including profile and application status.
  */
-async function getApplicantDetails(applicationId) {
+export async function getApplicantDetails(applicationId) {
     const sql = `
         SELECT 
             a.application_id, a.status AS application_status, a.application_date,
@@ -57,7 +57,7 @@ async function getApplicantDetails(applicationId) {
 /**
  * Retrieves all internship posts (including drafts/closed).
  */
-async function getAllInternshipPosts() {
+export async function getAllInternshipPosts() {
     const sql = `
         SELECT 
             i.internship_id, i.title, i.status, i.post_date, i.duration,
@@ -72,7 +72,7 @@ async function getAllInternshipPosts() {
 /**
  * Toggles the 'is_active' status of any user.
  */
-async function toggleUserStatus(userId, isActive) {
+export async function toggleUserStatus(userId, isActive) {
     const sql = `
         UPDATE Users
         SET is_active = ?
@@ -81,11 +81,3 @@ async function toggleUserStatus(userId, isActive) {
     const results = await executeQuery(sql, [isActive, userId]);
     return results.affectedRows;
 }
-
-module.exports = {
-    getAllStudents,
-    getAllCompanies,
-    getApplicantDetails,
-    getAllInternshipPosts,
-    toggleUserStatus,
-};

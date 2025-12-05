@@ -1,5 +1,5 @@
 // models/Internship.js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const internshipSchema = new mongoose.Schema(
   {
@@ -32,4 +32,4 @@ const internshipSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Internship', internshipSchema);
+export default mongoose.model('Internship', internshipSchema);

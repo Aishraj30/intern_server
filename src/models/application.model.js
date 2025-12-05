@@ -1,27 +1,68 @@
-// models/Application.js
-const mongoose = require('mongoose');
+// models/application.model.js
+import mongoose from "mongoose";
 
 const applicationSchema = new mongoose.Schema(
   {
     internship: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'Internship',
+      ref: "Internship",
       required: true,
     },
+
     student: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'StudentProfile',
+      ref: "StudentProfile", // correct (not User)
       required: true,
     },
+
     status: {
       type: String,
-      enum: ['pending', 'accepted', 'rejected'],
-      default: 'pending',
+      enum: ["pending", "accepted", "rejected"],
+      default: "pending",
     },
-    message: String,
-    resumeUrl: String, // can override or use student's resume
+
+    message: String, // student's cover msg
+    resumeUrl: String,
+
+    // -------------------------
+    // COMPANY-STUDENT CHAT
+    // -------------------------
+    messages: [
+      {
+        sender: {
+          type: String,
+          enum: ["company", "student"],
+          required: true,
+        },
+        text: {
+          type: String,
+          required: true,
+        },
+        timestamp: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
+
+    // -------------------------
+    // CERTIFICATE WHEN APPLIED
+    // -------------------------
+    certificate: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Certificate",
+      default: null,
+    },
+
+    // -------------------------
+    // OFFER LETTER WHEN ACCEPTED
+    // -------------------------
+    offerLetterUrl: {
+      type: String,
+      default: null,
+    },
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Application', applicationSchema);
+export default mongoose.model("Application", applicationSchema);

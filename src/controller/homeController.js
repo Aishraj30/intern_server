@@ -1,12 +1,12 @@
 // controllers/homeController.js
-const asyncHandler = require('express-async-handler');
-const Internship = require('../models/internship.model');
+import asyncHandler from 'express-async-handler';
+import Internship from '../models/internship.model.js';
 
 /**
  * GET /api/home/internships-preview
  * Returns latest active internships (limit configurable)
  */
-const getInternshipsPreview = asyncHandler(async (req, res) => {
+export const getInternshipsPreview = asyncHandler(async (req, res) => {
   const limit = Number(req.query.limit) || 6;
   const internships = await Internship.find({ isActive: true })
     .sort({ createdAt: -1 })
@@ -19,7 +19,7 @@ const getInternshipsPreview = asyncHandler(async (req, res) => {
  * GET /api/home/notifications
  * Returns a small list of notifications (mock for now)
  */
-const getNotifications = asyncHandler(async (req, res) => {
+export const getNotifications = asyncHandler(async (req, res) => {
   // Example static notifications - replace with DB later if needed
   const notifications = [
     {
@@ -52,7 +52,7 @@ const getNotifications = asyncHandler(async (req, res) => {
  * GET /api/home/wbl-programs
  * Returns Work-Based Learning Programs (mock for now)
  */
-const getWBLPrograms = asyncHandler(async (req, res) => {
+export const getWBLPrograms = asyncHandler(async (req, res) => {
   const programs = [
     {
       id: 'wbl1',
@@ -78,7 +78,7 @@ const getWBLPrograms = asyncHandler(async (req, res) => {
  * GET /api/home/offer-letter-info
  * Returns info about offer letters & certifications
  */
-const getOfferLetterInfo = asyncHandler(async (req, res) => {
+export const getOfferLetterInfo = asyncHandler(async (req, res) => {
   res.json({
     enabled: true,
     summary:
@@ -91,10 +91,3 @@ const getOfferLetterInfo = asyncHandler(async (req, res) => {
     sampleDocumentUrl: '', // fill later if you host templates
   });
 });
-
-module.exports = {
-  getInternshipsPreview,
-  getNotifications,
-  getWBLPrograms,
-  getOfferLetterInfo,
-};

@@ -1,5 +1,5 @@
 // utils/generateToken.js
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
 const generateToken = (userId, role) => {
   return jwt.sign(
@@ -9,4 +9,4 @@ const generateToken = (userId, role) => {
   );
 };
 
-module.exports = generateToken;
+export default generateToken;

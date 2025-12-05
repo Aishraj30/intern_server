@@ -1,11 +1,11 @@
-const { getAllOpenInternships, getInternshipById } = require('../models/internship.model');
+import { getAllOpenInternships, getInternshipById } from '../models/internship.model.js';
 
 /**
  * @desc Get a list of all currently open internships
  * @route GET /api/public/internships
  * @access Public
  */
-const getOpenInternships = async (req, res, next) => {
+export const getOpenInternships = async (req, res, next) => {
     try {
         const internships = await getAllOpenInternships();
         
@@ -24,7 +24,7 @@ const getOpenInternships = async (req, res, next) => {
  * @route GET /api/public/internships/:id
  * @access Public
  */
-const getInternshipDetails = async (req, res, next) => {
+export const getInternshipDetails = async (req, res, next) => {
     try {
         const internshipId = req.params.id;
 
@@ -48,8 +48,3 @@ const getInternshipDetails = async (req, res, next) => {
 };
 
 // Future functions: Search/Filter Internships, Get WBL Program Info
-
-module.exports = {
-    getOpenInternships,
-    getInternshipDetails,
-};

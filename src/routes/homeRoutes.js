@@ -1,11 +1,11 @@
 // routes/homeRoutes.js
-const express = require('express');
-const {
+import express from 'express';
+import {
   getInternshipsPreview,
   getNotifications,
   getWBLPrograms,
   getOfferLetterInfo,
-} = require('../controller/homeController');
+} from '../controller/homeController.js';
 
 const router = express.Router();
 
@@ -15,4 +15,4 @@ router.get('/notifications', getNotifications);
 router.get('/wbl-programs', getWBLPrograms);
 router.get('/offer-letter-info', getOfferLetterInfo);
 
-module.exports = router;
+export default router;

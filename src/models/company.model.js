@@ -1,5 +1,5 @@
 // models/CompanyProfile.js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const companyProfileSchema = new mongoose.Schema(
   {
@@ -22,4 +22,4 @@ const companyProfileSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('CompanyProfile', companyProfileSchema);
+export default mongoose.model('CompanyProfile', companyProfileSchema);

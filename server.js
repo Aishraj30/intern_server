@@ -1,17 +1,18 @@
 // server.js
-const express = require('express');
-const cors = require('cors');
-require('dotenv').config();
-const connectDB = require('./src/config/db');
-const { notFound, errorHandler } = require('./src/middleware/errorMiddleware');
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import connectDB from './src/config/db.js';
+import { notFound, errorHandler } from './src/middleware/errorMiddleware.js';
 
-const authRoutes = require('./src/routes/auth.routes');
-const studentRoutes = require('./src/routes/student.routes');
-const companyRoutes = require('./src/routes/company.routes');
-const adminRoutes = require('./src/routes/auth.routes');
-const internshipRoutes = require('./src/routes/intership.routes');
-const applicationRoutes = require('./src/routes/application.routes');
-const homeRoutes = require('./src/routes/homeRoutes');
+import authRoutes from './src/routes/auth.routes.js';
+import studentRoutes from './src/routes/student.routes.js';
+import companyRoutes from './src/routes/company.routes.js';
+import internshipRoutes from './src/routes/intership.routes.js';
+import applicationRoutes from './src/routes/application.routes.js';
+import homeRoutes from './src/routes/homeRoutes.js';
+
+dotenv.config();
 
 // Connect DB
 connectDB();
@@ -26,12 +27,8 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/student', studentRoutes);
 app.use('/api/company', companyRoutes);
-app.use('/api/admin', adminRoutes);
 app.use('/api/internships', internshipRoutes);
 app.use('/api/applications', applicationRoutes);
-// server.js (partial changes — insert near other route imports)
-
-// ... after app.use('/api/internships', internshipRoutes);
 app.use('/api/home', homeRoutes);
 
 
@@ -40,9 +37,12 @@ app.get('/', (req, res) => {
   res.json({ message: 'Internship Portal API running' });
 });
 
+app.use("/certificates", express.static("uploads/certificates"));
+
+
 // Error handlers
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 7000;
 app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));

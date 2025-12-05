@@ -1,11 +1,11 @@
 // controllers/studentController.js
-const asyncHandler = require('express-async-handler');
-const StudentProfile = require('../models/student.model');
-const Application = require('../models/application.model');
-const Internship = require('../models/internship.model');
+import asyncHandler from 'express-async-handler';
+import StudentProfile from '../models/student.model.js';
+import Application from '../models/application.model.js';
+import Internship from '../models/internship.model.js';
 
 // GET /api/student/profile
-const getStudentProfile = asyncHandler(async (req, res) => {
+export const getStudentProfile = asyncHandler(async (req, res) => {
   const profile = await StudentProfile.findOne({ user: req.user._id });
   if (!profile) {
     res.status(404);
@@ -15,7 +15,7 @@ const getStudentProfile = asyncHandler(async (req, res) => {
 });
 
 // PUT /api/student/profile
-const updateStudentProfile = asyncHandler(async (req, res) => {
+export const updateStudentProfile = asyncHandler(async (req, res) => {
   const profile = await StudentProfile.findOneAndUpdate(
     { user: req.user._id },
     { $set: req.body },
@@ -25,7 +25,7 @@ const updateStudentProfile = asyncHandler(async (req, res) => {
 });
 
 // GET /api/student/applications
-const getStudentApplications = asyncHandler(async (req, res) => {
+export const getStudentApplications = asyncHandler(async (req, res) => {
   const studentProfile = await StudentProfile.findOne({ user: req.user._id });
   if (!studentProfile) {
     res.status(404);
@@ -38,7 +38,7 @@ const getStudentApplications = asyncHandler(async (req, res) => {
 });
 
 // GET /api/student/certifications
-const getStudentCertifications = asyncHandler(async (req, res) => {
+export const getStudentCertifications = asyncHandler(async (req, res) => {
   const profile = await StudentProfile.findOne({ user: req.user._id });
   if (!profile) {
     res.status(404);
@@ -46,10 +46,3 @@ const getStudentCertifications = asyncHandler(async (req, res) => {
   }
   res.json(profile.certifications || []);
 });
-
-module.exports = {
-  getStudentProfile,
-  updateStudentProfile,
-  getStudentApplications,
-  getStudentCertifications,
-};

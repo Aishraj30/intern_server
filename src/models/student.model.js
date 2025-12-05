@@ -1,5 +1,5 @@
 // models/StudentProfile.js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const studentProfileSchema = new mongoose.Schema(
   {
@@ -50,4 +50,4 @@ const studentProfileSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('StudentProfile', studentProfileSchema);
+export default mongoose.model('StudentProfile', studentProfileSchema);
